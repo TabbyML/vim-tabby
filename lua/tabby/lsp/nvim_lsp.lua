@@ -48,7 +48,8 @@ function M.cancel_request(id)
 end
 
 function M.request_inline_completion(params)
-    local inline_completion_params = vim.lsp.util.make_position_params()
+    local client = get_client()
+    local inline_completion_params = vim.lsp.util.make_position_params(0, client.offset_encoding)
     inline_completion_params.context = {}
     inline_completion_params.context.triggerKind = params.trigger_kind
 
